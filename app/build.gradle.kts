@@ -1,5 +1,4 @@
-import com.android.build.OutputFile
-import com.android.build.gradle.api.ApkVariantOutput
+import com.android.build.api.variant.FilterConfiguration.FilterType
 
 plugins {
     id("com.android.application")
@@ -29,22 +28,6 @@ android {
             reset()
             include("armeabi-v7a", "arm64-v8a", "x86", "x86_64")
             isUniversalApk = true
-        }
-    }
-
-    // versionCode distinto por ABI para que Google/Android pueda actualizar
-    // correctamente cualquiera de las variantes.
-    applicationVariants.all { variant ->
-        variant.outputs.all { output ->
-            val abi = (output as? ApkVariantOutput)?.getFilter(OutputFile.ABI)
-            val abiCode = when (abi) {
-                "armeabi-v7a" -> 1
-                "arm64-v8a" -> 2
-                "x86" -> 3
-                "x86_64" -> 4
-                else -> 0 // universal
-            }
-            (output as? ApkVariantOutput)?.versionCodeOverride = BASE_VERSION_CODE * 10 + abiCode
         }
     }
 
@@ -81,6 +64,24 @@ android {
 
     kotlinOptions {
         jvmTarget = "17"
+    }
+}
+
+// versionCode distinto por ABI (API pública de AGP 8) para que Android pueda
+// actualizar correctamente cualquiera de las variantes.
+androidComponents {
+    onVariants { variant ->
+        variant.outputs.forEach { output ->
+            val abi = output.filters.firstOrNull { it.filterType == FilterType.ABI }?.identifier
+            val abiCode = when (abi) {
+                "armeabi-v7a" -> 1
+                "arm64-v8a" -> 2
+                "x86" -> 3
+                "x86_64" -> 4
+                else -> 0 // universal
+            }
+            output.versionCode.set(BASE_VERSION_CODE * 10 + abiCode)
+        }
     }
 }
 
