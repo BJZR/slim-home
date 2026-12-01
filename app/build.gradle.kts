@@ -6,7 +6,7 @@ plugins {
     id("org.jetbrains.kotlin.android")
 }
 
-private const val BASE_VERSION_CODE = 1
+val BASE_VERSION_CODE = 1
 
 android {
     namespace = "com.slimhome.launcher"

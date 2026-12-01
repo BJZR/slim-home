@@ -39,12 +39,13 @@ class HomeRootView @JvmOverloads constructor(
                 val elapsed = System.currentTimeMillis() - downAt
                 val distance = hypot(dx, dy)
 
-                val fromDragArea = isInside(R.id.favoritesGrid, ev.target) ||
-                    isInside(R.id.dock, ev.target)
+                val child = findChildViewUnder(ev.x, ev.y)
+                val fromDragArea = isInside(R.id.favoritesGrid, child) ||
+                    isInside(R.id.dock, child)
 
                 if (gesturesEnabled && !fromDragArea && elapsed < 900 && distance > 110f) {
                     onSwipe?.invoke(dx, dy)
-                } else if (gesturesEnabled && !fromDragArea && distance < 24f && isEmptyTarget(ev.target)) {
+                } else if (gesturesEnabled && !fromDragArea && distance < 24f && isEmptyTarget(child)) {
                     val now = System.currentTimeMillis()
                     if (now - lastTapAt < 320L) {
                         onDoubleTapEmpty?.invoke()
