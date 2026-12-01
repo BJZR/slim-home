@@ -1,0 +1,11 @@
+# Copia este archivo a local.properties y ajusta la ruta a tu Android SDK.
+# local.properties está ignorado por Git: no contiene secretos, solo rutas locales.
+
+## Linux / macOS
+sdk.dir=/home/usuario/Android/Sdk
+
+## Windows (descomenta y ajusta si procede)
+# sdk.dir=C\:\\Users\\Usuario\\AppData\\Local\\Android\\Sdk
+
+## Si usas ANDROID_HOME en el entorno, puedes dejar la línea anterior comentada.
+# sdk.dir=/ruta/absoluta/al/Android/Sdk

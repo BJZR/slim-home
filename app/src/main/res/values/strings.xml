@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Slim Home</string>
+    <string name="search_hint">Buscar aplicaciones…</string>
+    <string name="app_icon">Icono de la aplicación</string>
+    <string name="settings_title">Ajustes de Slim Home</string>
+    <string name="section_layout">Diseño</string>
+    <string name="section_look">Apariencia</string>
+    <string name="section_gestures">Gestos</string>
+    <string name="section_apps">Aplicaciones</string>
+    <string name="columns">Columnas de la cuadrícula</string>
+    <string name="dock_size">Iconos en el dock</string>
+    <string name="show_labels">Mostrar nombres de aplicaciones</string>
+    <string name="theme">Tema</string>
+    <string name="accent">Color de acento</string>
+    <string name="animation">Duración de animaciones (ms)</string>
+    <string name="enable_gestures">Activar gestos</string>
+    <string name="lock_double_tap">Doble toque para bloquear</string>
+    <string name="activate_lock">Activar permiso de bloqueo</string>
+    <string name="hide_apps">Ocultar aplicaciones</string>
+    <string name="export_settings">Exportar ajustes (JSON)</string>
+    <string name="import_settings">Importar ajustes (JSON)</string>
+    <string name="reset_settings">Restablecer ajustes</string>
+    <string name="action_wifi">Wi‑Fi</string>
+    <string name="action_torch">Linterna</string>
+    <string name="action_timer">Temporizador</string>
+    <string name="action_settings">Ajustes</string>
+    <string name="open">Abrir</string>
+    <string name="add_favorite">Añadir a favoritos</string>
+    <string name="remove_favorite">Quitar de favoritos</string>
+    <string name="rename">Renombrar</string>
+    <string name="hide_app">Ocultar app</string>
+    <string name="app_info">Información de la app</string>
+    <string name="close">Cerrar</string>
+    <string name="folder">Carpeta</string>
+    <string name="rename_folder">Nombre de la carpeta</string>
+    <string name="folder_created">Carpeta creada. Pulsa para renombrarla.</string>
+    <string name="added_favorite">Añadida a favoritos</string>
+    <string name="removed_favorite">Quitada de favoritos</string>
+    <string name="app_hidden">Aplicación oculta</string>
+    <string name="lock_permission_needed">Activa el permiso de bloqueo en Ajustes</string>
+    <string name="camera_permission_needed">Se necesita permiso de cámara para la linterna</string>
+    <string name="settings_exported">Ajustes exportados</string>
+    <string name="settings_imported">Ajustes importados</string>
+    <string name="settings_import_error">No se pudo importar el archivo</string>
+    <string name="settings_reset">Ajustes restablecidos</string>
+    <string name="no_recent_app">No hay una aplicación reciente</string>
+    <string name="version">Slim Home v%1$s</string>
+    <string name="choose_apps">Elige las apps que quieres ocultar</string>
+    <string name="default_folder_name">Nueva carpeta</string>
+</resources>

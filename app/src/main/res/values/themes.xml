@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.SlimHome" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="slimBackground">@color/bg</item>
+        <item name="slimSurface">@color/surface</item>
+        <item name="slimText">@color/text</item>
+        <item name="slimMuted">@color/text_muted</item>
+        <item name="slimAccent">@color/accent</item>
+        <item name="slimItem">@color/item</item>
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+
+    <style name="Theme.SlimHome.Amoled" parent="Theme.SlimHome">
+        <item name="slimBackground">#000000</item>
+        <item name="slimSurface">#0A0A0A</item>
+        <item name="slimText">#FFFFFF</item>
+        <item name="slimMuted">#9E9E9E</item>
+        <item name="slimAccent">#7AA2F7</item>
+        <item name="slimItem">#141414</item>
+        <item name="android:windowBackground">#000000</item>
+    </style>
+
+</resources>

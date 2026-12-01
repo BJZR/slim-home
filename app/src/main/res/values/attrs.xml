@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="SlimTheme">
+        <attr name="slimBackground" format="color" />
+        <attr name="slimSurface" format="color" />
+        <attr name="slimText" format="color" />
+        <attr name="slimMuted" format="color" />
+        <attr name="slimAccent" format="color" />
+        <attr name="slimItem" format="color" />
+    </declare-styleable>
+</resources>

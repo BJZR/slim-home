@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="columns">
+        <item>3 columnas</item>
+        <item>4 columnas</item>
+        <item>5 columnas</item>
+        <item>6 columnas</item>
+    </string-array>
+    <string-array name="dock_sizes">
+        <item>3 iconos</item>
+        <item>4 iconos</item>
+        <item>5 iconos</item>
+    </string-array>
+    <string-array name="themes">
+        <item>Según el sistema</item>
+        <item>Claro</item>
+        <item>Oscuro</item>
+        <item>AMOLED (negro puro)</item>
+    </string-array>
+    <string-array name="accents">
+        <item>Azul</item>
+        <item>Violeta</item>
+        <item>Verde</item>
+        <item>Naranja</item>
+        <item>Rosa</item>
+        <item>Blanco</item>
+    </string-array>
+    <string-array name="accent_values" translatable="false">
+        <item>#7AA2F7</item>
+        <item>#B690F5</item>
+        <item>#6FD08C</item>
+        <item>#F5A76F</item>
+        <item>#F282B4</item>
+        <item>#E6EDF3</item>
+    </string-array>
+</resources>

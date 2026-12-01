@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/slimBackground"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_title"
+            android:textColor="?attr/slimText"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <TextView style="@style/SettingsSection" android:text="@string/section_layout" />
+
+        <TextView style="@style/SettingsLabel" android:text="@string/columns" />
+        <Spinner
+            android:id="@+id/columnsSpinner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:entries="@array/columns" />
+
+        <TextView style="@style/SettingsLabel" android:text="@string/dock_size" />
+        <Spinner
+            android:id="@+id/dockSpinner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:entries="@array/dock_sizes" />
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/labelsSwitch"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/show_labels"
+            android:textColor="?attr/slimText" />
+
+        <TextView style="@style/SettingsSection" android:text="@string/section_look" />
+
+        <TextView style="@style/SettingsLabel" android:text="@string/theme" />
+        <Spinner
+            android:id="@+id/themeSpinner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:entries="@array/themes" />
+
+        <TextView style="@style/SettingsLabel" android:text="@string/accent" />
+        <Spinner
+            android:id="@+id/accentSpinner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:entries="@array/accents" />
+
+        <TextView
+            android:id="@+id/animLabel"
+            style="@style/SettingsLabel"
+            android:text="@string/animation" />
+
+        <SeekBar
+            android:id="@+id/animSeek"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:max="400" />
+
+        <TextView style="@style/SettingsSection" android:text="@string/section_gestures" />
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/gesturesSwitch"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/enable_gestures"
+            android:textColor="?attr/slimText" />
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/doubleTapSwitch"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/lock_double_tap"
+            android:textColor="?attr/slimText" />
+
+        <Button
+            android:id="@+id/deviceAdminButton"
+            style="@style/SettingsButton"
+            android:text="@string/activate_lock" />
+
+        <TextView style="@style/SettingsSection" android:text="@string/section_apps" />
+
+        <Button
+            android:id="@+id/hideAppsButton"
+            style="@style/SettingsButton"
+            android:text="@string/hide_apps" />
+
+        <Button
+            android:id="@+id/exportButton"
+            style="@style/SettingsButton"
+            android:text="@string/export_settings" />
+
+        <Button
+            android:id="@+id/importButton"
+            style="@style/SettingsButton"
+            android:text="@string/import_settings" />
+
+        <Button
+            android:id="@+id/resetButton"
+            style="@style/SettingsButton"
+            android:text="@string/reset_settings" />
+
+        <TextView
+            android:id="@+id/versionText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:gravity="center"
+            android:textColor="?attr/slimMuted"
+            android:textSize="12sp" />
+
+    </LinearLayout>
+</ScrollView>
