@@ -39,7 +39,7 @@ class HomeRootView @JvmOverloads constructor(
                 val elapsed = System.currentTimeMillis() - downAt
                 val distance = hypot(dx, dy)
 
-                val child = findChildViewUnder(ev.x, ev.y)
+                val child = childUnder(ev.x, ev.y)
                 val fromDragArea = isInside(R.id.favoritesGrid, child) ||
                     isInside(R.id.dock, child)
 
@@ -66,6 +66,17 @@ class HomeRootView @JvmOverloads constructor(
             target.id == R.id.favoritesGrid ||
             target.id == R.id.drawerView ||
             target.id == R.id.drawerList
+    }
+
+    private fun childUnder(x: Float, y: Float): View? {
+        for (i in childCount - 1 downTo 0) {
+            val child = getChildAt(i) ?: continue
+            if (child.visibility != View.VISIBLE) continue
+            if (x >= child.left && x <= child.right && y >= child.top && y <= child.bottom) {
+                return child
+            }
+        }
+        return null
     }
 
     private fun isInside(viewId: Int, target: Any?): Boolean {
