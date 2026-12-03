@@ -6,7 +6,7 @@
   var REPO = 'https://github.com/BJZR/slim-home';
   var API_URL = 'https://api.github.com/repos/BJZR/slim-home/releases/latest';
   var RELEASES_LATEST = REPO + '/releases/latest';
-  var FALLBACK_VERSION = 'v1.0.0';
+  var FALLBACK_VERSION = 'v1.0.1';
   var FALLBACK_DATE_ISO = '2026-12-01';
   var THEME_KEY = 'slim-home-theme';
 

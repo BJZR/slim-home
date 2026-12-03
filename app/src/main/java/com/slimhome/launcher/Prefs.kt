@@ -122,6 +122,10 @@ class Prefs(context: Context) {
         get() = text("last_app", "")
         set(value) = save("last_app", value)
 
+    var seeded: Boolean
+        get() = text("seeded", "false") == "true"
+        set(value) = save("seeded", value.toString())
+
     fun applyNightMode() {
         val mode = when (themeMode) {
             1 -> AppCompatDelegate.MODE_NIGHT_NO

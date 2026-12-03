@@ -27,7 +27,7 @@ No hay páginas laterales, widgets obligatorios ni recomendaciones. El objetivo 
 ## Instalación
 
 1. Descarga el **APK universal** desde la [última release](https://github.com/BJZR/slim-home/releases/latest) o desde la [web del proyecto](https://bjzr.github.io/slim-home/#descargas).
-2. Instálalo en el móvil (también puedes usar `adb install -r slim-home-universal-v1.0.0.apk`).
+2. Instálalo en el móvil (también puedes usar `adb install -r slim-home-universal-v1.0.1.apk`).
 3. En **Ajustes → Inicio / Pantalla de inicio**, selecciona Slim Home como launcher predeterminado.
 
 > El **APK universal funciona en todas las arquitecturas** porque el proyecto no incluye librerías nativas (`*.so`). Además de ese APK universal se publican **splits por ABI** (`arm64-v8a`, `armeabi-v7a`, `x86` y `x86_64`) para quien prefiera un archivo más pequeño.
@@ -35,11 +35,11 @@ No hay páginas laterales, widgets obligatorios ni recomendaciones. El objetivo 
 Los nombres de los artefactos siguen el patrón:
 
 ```
-slim-home-universal-v1.0.0.apk
-slim-home-arm64-v8a-v1.0.0.apk
-slim-home-armeabi-v7a-v1.0.0.apk
-slim-home-x86-v1.0.0.apk
-slim-home-x86_64-v1.0.0.apk
+slim-home-universal-v1.0.1.apk
+slim-home-arm64-v8a-v1.0.1.apk
+slim-home-armeabi-v7a-v1.0.1.apk
+slim-home-x86-v1.0.1.apk
+slim-home-x86_64-v1.0.1.apk
 ```
 
 Los APK generados por CI están firmados con una **clave efímera** salvo que se configuren los secretos de firma del repositorio. Para actualizar sin desinstalar, instala una **release publicada** con la clave definitiva.

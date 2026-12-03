@@ -3,6 +3,14 @@
 Todos los cambios relevantes de Slim Home se documentan aquí.
 El formato sigue loosely [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
+## [v1.0.1] - 2026-12-02
+
+### Corregido
+- El cajón ya no abre el teclado automáticamente; el teclado solo aparece al tocar el campo de búsqueda.
+- El dock ahora muestra los iconos en una sola fila horizontal real, con ancho calculado por elemento.
+- Los gestos se ignoran durante arrastre, sobre controles interactivos y dentro de áreas desplazables para evitar activaciones accidentales.
+- Al primer arranque, la pantalla de inicio se rellena con apps comunes para que no quede vacía.
+
 ## [v1.0.0] - 2026-12-01
 
 Primera versión pública.
@@ -26,4 +34,5 @@ Primera versión pública.
 - No se solicitan permisos obligatorios. No hay internet, analytics, publicidad ni recolección de datos.
 - Los APK generados por CI se firman con clave efímera salvo que se configuren los secretos de firma del repositorio.
 
+[v1.0.1]: https://github.com/BJZR/slim-home/releases/tag/v1.0.1
 [v1.0.0]: https://github.com/BJZR/slim-home/releases/tag/v1.0.0

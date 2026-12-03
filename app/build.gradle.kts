@@ -5,7 +5,7 @@ plugins {
     id("org.jetbrains.kotlin.android")
 }
 
-val BASE_VERSION_CODE = 1
+val BASE_VERSION_CODE = 2
 
 android {
     namespace = "com.slimhome.launcher"
@@ -16,7 +16,7 @@ android {
         minSdk = 23
         targetSdk = 35
         versionCode = BASE_VERSION_CODE
-        versionName = "1.0.0"
+        versionName = "1.0.1"
         resourceConfigurations += listOf("en", "es")
     }
 

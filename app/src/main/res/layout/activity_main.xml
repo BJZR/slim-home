@@ -24,7 +24,7 @@
             android:focusable="true"
             android:gravity="center_vertical"
             android:paddingHorizontal="16dp"
-            android:text="@string/search_hint"
+            android:text="@string/search_hint_tap"
             android:textColor="?attr/slimMuted"
             android:textSize="14sp" />
 
@@ -41,13 +41,15 @@
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/dock"
             android:layout_width="match_parent"
-            android:layout_height="76dp"
+            android:layout_height="88dp"
             android:layout_marginStart="12dp"
             android:layout_marginEnd="12dp"
             android:layout_marginBottom="12dp"
             android:background="@drawable/bg_dock"
             android:clipToPadding="false"
-            android:paddingHorizontal="8dp"
+            android:overScrollMode="never"
+            android:paddingHorizontal="4dp"
+            android:paddingVertical="4dp"
             android:scrollbars="none" />
     </LinearLayout>
 
@@ -59,23 +61,44 @@
         android:orientation="vertical"
         android:visibility="gone">
 
-        <EditText
-            android:id="@+id/searchInput"
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="48dp"
+            android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
-            android:layout_marginEnd="16dp"
             android:layout_marginTop="12dp"
+            android:layout_marginEnd="16dp"
             android:layout_marginBottom="8dp"
-            android:background="@drawable/bg_search"
-            android:hint="@string/search_hint"
-            android:imeOptions="actionSearch"
-            android:inputType="text"
-            android:paddingHorizontal="16dp"
-            android:singleLine="true"
-            android:textColor="?attr/slimText"
-            android:textColorHint="?attr/slimMuted"
-            android:textSize="16sp" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <EditText
+                android:id="@+id/searchInput"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_search"
+                android:hint="@string/search_hint"
+                android:imeOptions="actionSearch"
+                android:inputType="text"
+                android:paddingHorizontal="16dp"
+                android:singleLine="true"
+                android:textColor="?attr/slimText"
+                android:textColorHint="?attr/slimMuted"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/closeDrawer"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/bg_item"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:text="✕"
+                android:textColor="?attr/slimText"
+                android:textSize="16sp" />
+        </LinearLayout>
 
         <FrameLayout
             android:layout_width="match_parent"

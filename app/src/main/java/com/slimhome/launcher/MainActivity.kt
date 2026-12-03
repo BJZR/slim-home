@@ -89,7 +89,8 @@ class MainActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         allApps = repo.load().filterNot { prefs.hidden.contains(it.packageName) }
-        root.gesturesEnabled = prefs.gesturesEnabled
+        seedFavoritesIfNeeded()
+        root.gesturesEnabled = prefs.gesturesEnabled && drawerView.visibility != View.VISIBLE
         refreshHome()
         if (drawerView.visibility == View.VISIBLE) updateDrawer(searchInput.text.toString())
     }
@@ -117,6 +118,33 @@ class MainActivity : AppCompatActivity() {
         dock.adapter = dockAdapter
 
         findViewById<View>(R.id.searchHint).setOnClickListener { openDrawer() }
+        dock.post { updateDockWidth() }
+    }
+
+    /** Primer arranque: deja la home útil sin imponer favoritos para siempre. */
+    private fun seedFavoritesIfNeeded() {
+        if (prefs.seeded || prefs.favorites.isNotEmpty() || allApps.isEmpty()) return
+        val preferred = listOf(
+            "com.google.android.dialer", "com.android.dialer",
+            "com.google.android.apps.messaging", "com.android.messaging",
+            "com.google.android.GoogleCamera", "com.android.camera2",
+            "com.google.android.contacts", "com.android.contacts",
+            "com.whatsapp", "com.android.chrome"
+        )
+        val picked = LinkedHashSet<AppInfo>()
+        for (pkg in preferred) {
+            allApps.firstOrNull { it.packageName == pkg }?.let { picked.add(it) }
+            if (picked.size >= prefs.dockSize) break
+        }
+        allApps.take(prefs.dockSize).forEach { picked.add(it) }
+        prefs.favorites = picked.take(prefs.dockSize).map { Fav(it.packageName) }
+        prefs.seeded = true
+    }
+
+    private fun updateDockWidth() {
+        if (dock.width <= 0) return
+        val usable = (dock.width - dock.paddingStart - dock.paddingEnd).coerceAtLeast(1)
+        dockAdapter.setItemWidth(usable / prefs.dockSize.coerceAtLeast(1))
     }
 
     private fun dragCallback() = object : ItemTouchHelper.SimpleCallback(
@@ -170,8 +198,14 @@ class MainActivity : AppCompatActivity() {
 
         override fun onSwiped(viewHolder: RecyclerView.ViewHolder, direction: Int) = Unit
 
+        override fun onSelectedChanged(viewHolder: RecyclerView.ViewHolder?, actionState: Int) {
+            if (viewHolder != null) root.dragActive = true
+            super.onSelectedChanged(viewHolder, actionState)
+        }
+
         override fun clearView(recyclerView: RecyclerView, viewHolder: RecyclerView.ViewHolder) {
             merged = false
+            root.dragActive = false
             super.clearView(recyclerView, viewHolder)
         }
     }
@@ -187,7 +221,7 @@ class MainActivity : AppCompatActivity() {
         dockAdapter.notifyDataSetChanged()
 
         (favoritesGrid.layoutManager as? GridLayoutManager)?.spanCount = prefs.columns
-        (dock.layoutManager as? GridLayoutManager)?.spanCount = prefs.dockSize
+        updateDockWidth()
     }
 
     private fun buildGridItems(favs: List<Fav>): MutableList<GridItem> {
@@ -258,6 +292,9 @@ class MainActivity : AppCompatActivity() {
             onLongClick = { app, view -> showAppMenu(view, app.packageName) }
         )
         drawerList.adapter = drawerAdapter
+
+        searchInput.setOnClickListener { focusSearchInput() }
+        findViewById<View>(R.id.closeDrawer).setOnClickListener { closeDrawer() }
 
         searchInput.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
@@ -330,27 +367,43 @@ class MainActivity : AppCompatActivity() {
     private fun openDrawer() {
         homeView.visibility = View.GONE
         drawerView.visibility = View.VISIBLE
+        root.gesturesEnabled = false
+        // El cajón entra sin foco: escribir es una acción explícita, no un efecto colateral.
+        searchInput.isFocusableInTouchMode = false
+        searchInput.clearFocus()
+        hideKeyboard()
         searchInput.setText("")
         updateDrawer("")
-        searchInput.post {
-            searchInput.requestFocus()
-            val imm = getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
-            imm.showSoftInput(searchInput, InputMethodManager.SHOW_IMPLICIT)
-        }
     }
 
     private fun closeDrawer() {
+        hideKeyboard()
         drawerView.visibility = View.GONE
         homeView.visibility = View.VISIBLE
+        root.gesturesEnabled = prefs.gesturesEnabled
+    }
+
+    private fun focusSearchInput() {
+        searchInput.isFocusableInTouchMode = true
+        searchInput.requestFocus()
         val imm = getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
-        currentFocus?.let { imm.hideSoftInputFromWindow(it.windowToken, 0) }
+        imm.showSoftInput(searchInput, InputMethodManager.SHOW_IMPLICIT)
+    }
+
+    private fun hideKeyboard() {
+        val imm = getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
+        imm.hideSoftInputFromWindow(window.decorView.windowToken, 0)
     }
 
     // -------------------------------------------------------------- gestos
 
     private fun setupGestures() {
-        root.onSwipe = { dx, dy -> handleSwipe(dx, dy) }
-        root.onDoubleTapEmpty = { lockScreen() }
+        root.onSwipe = { dx, dy ->
+            if (drawerView.visibility != View.VISIBLE) handleSwipe(dx, dy)
+        }
+        root.onDoubleTapEmpty = {
+            if (drawerView.visibility != View.VISIBLE) lockScreen()
+        }
     }
 
     private fun handleSwipe(dx: Float, dy: Float) {
