@@ -11,6 +11,9 @@ El formato sigue loosely [Keep a Changelog](https://keepachangelog.com/es-ES/1.1
 - Los gestos se ignoran durante arrastre, sobre controles interactivos y dentro de áreas desplazables para evitar activaciones accidentales.
 - Al primer arranque, la pantalla de inicio se rellena con apps comunes para que no quede vacía.
 
+### Nota importante
+- La v1.0.0 se firmó con una clave efímera de CI. Si instalaste v1.0.0, tendrás que desinstalarla antes de instalar v1.0.1 (la firma no coincide). Configura secretos `SLIM_KEYSTORE_BASE64`, `SLIM_STORE_PASSWORD`, `SLIM_KEY_ALIAS`, `SLIM_KEY_PASSWORD` para firmas estables en futuras releases.
+
 ## [v1.0.0] - 2026-12-01
 
 Primera versión pública.
